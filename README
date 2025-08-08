@@ -1,0 +1,5 @@
+安裝 express 相關套件
+
+1. npm install -g nodemon // 安裝 nodemon 套件
+2. npm install express // 安裝 express 套件
+3. npm install -g express-handlebars // 安裝 express-handlebars  下載並安裝樣板引擎套件

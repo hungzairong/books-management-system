@@ -1,0 +1,232 @@
+第一章：JavaScript 高級程式設計
+
+歡迎來到 JavaScript 高級程式設計的世界！
+
+這本書將帶領您深入學習 JavaScript 的進階概念，包括：
+
+1. ES6+ 新特性
+   - 箭頭函數
+   - 解構賦值
+   - 模板字串
+   - 類別語法
+
+2. 非同步程式設計
+   - Promise
+   - async/await
+   - 事件循環
+
+3. 模組化開發
+   - ES6 模組
+   - CommonJS
+   - 模組打包工具
+
+4. 函數式程式設計
+   - 高階函數
+   - 純函數
+   - 不可變性
+
+5. 物件導向程式設計
+   - 原型鏈
+   - 繼承
+   - 封裝
+
+讓我們開始這段精彩的學習之旅吧！
+
+第二章：ES6+ 新特性詳解
+
+ES6（ECMAScript 2015）為 JavaScript 帶來了許多強大的新特性，讓程式碼更加簡潔和易讀。
+
+箭頭函數
+箭頭函數是 ES6 中最受歡迎的特性之一，它提供了一種更簡潔的函數語法：
+
+const add = (a, b) => a + b;
+const multiply = (a, b) => {
+  return a * b;
+};
+
+解構賦值
+解構賦值讓我們可以從陣列或物件中提取值：
+
+const [first, second, third] = [1, 2, 3];
+const { name, age } = { name: 'John', age: 30 };
+
+模板字串
+模板字串使用反引號，支援字串插值：
+
+const name = 'World';
+const greeting = `Hello, ${name}!`;
+
+類別語法
+ES6 引入了類別語法，讓物件導向程式設計更加直觀：
+
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  
+  sayHello() {
+    return `Hello, I'm ${this.name}`;
+  }
+}
+
+第三章：非同步程式設計
+
+JavaScript 的非同步特性是其最重要的特性之一，讓我們能夠處理耗時的操作而不阻塞主執行緒。
+
+Promise
+Promise 是處理非同步操作的一種方式：
+
+const fetchData = () => {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve('Data fetched successfully!');
+    }, 1000);
+  });
+};
+
+fetchData()
+  .then(data => console.log(data))
+  .catch(error => console.error(error));
+
+async/await
+async/await 是建立在 Promise 之上的語法糖，讓非同步程式碼看起來像同步程式碼：
+
+async function fetchUserData() {
+  try {
+    const response = await fetch('/api/user');
+    const user = await response.json();
+    return user;
+  } catch (error) {
+    console.error('Error fetching user:', error);
+  }
+}
+
+事件循環
+JavaScript 的事件循環是理解非同步程式設計的關鍵：
+
+1. 同步程式碼在主執行緒中執行
+2. 非同步操作被委託給 Web APIs
+3. 當非同步操作完成時，回調函數被放入任務佇列
+4. 事件循環檢查呼叫堆疊是否為空
+5. 如果為空，將任務佇列中的回調函數推入呼叫堆疊執行
+
+第四章：模組化開發
+
+模組化是現代 JavaScript 開發的重要概念，它讓我們能夠將程式碼分割成可重用的模組。
+
+ES6 模組
+ES6 模組使用 import 和 export 語法：
+
+// math.js
+export const add = (a, b) => a + b;
+export const subtract = (a, b) => a - b;
+export default class Calculator {
+  multiply(a, b) {
+    return a * b;
+  }
+}
+
+// main.js
+import Calculator, { add, subtract } from './math.js';
+
+CommonJS
+Node.js 環境中常用的模組系統：
+
+// utils.js
+const formatDate = (date) => {
+  return date.toLocaleDateString();
+};
+
+module.exports = {
+  formatDate
+};
+
+// app.js
+const { formatDate } = require('./utils.js');
+
+第五章：函數式程式設計
+
+函數式程式設計是一種程式設計範式，強調使用純函數和不可變資料。
+
+高階函數
+高階函數是接受函數作為參數或返回函數的函數：
+
+const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(n => n * 2);
+const filtered = numbers.filter(n => n > 2);
+const sum = numbers.reduce((acc, n) => acc + n, 0);
+
+純函數
+純函數是沒有副作用的函數，相同的輸入總是產生相同的輸出：
+
+const add = (a, b) => a + b; // 純函數
+const randomAdd = (a) => a + Math.random(); // 非純函數
+
+不可變性
+不可變性意味著資料一旦創建就不能被修改：
+
+const originalArray = [1, 2, 3];
+const newArray = [...originalArray, 4]; // 創建新陣列，不修改原陣列
+
+第六章：物件導向程式設計
+
+JavaScript 的物件導向程式設計基於原型鏈，而不是傳統的類別繼承。
+
+原型鏈
+每個物件都有一個原型物件，形成原型鏈：
+
+function Person(name) {
+  this.name = name;
+}
+
+Person.prototype.sayHello = function() {
+  return `Hello, I'm ${this.name}`;
+};
+
+const person = new Person('John');
+console.log(person.sayHello()); // "Hello, I'm John"
+
+繼承
+JavaScript 中的繼承通過原型鏈實現：
+
+function Student(name, grade) {
+  Person.call(this, name);
+  this.grade = grade;
+}
+
+Student.prototype = Object.create(Person.prototype);
+Student.prototype.constructor = Student;
+
+封裝
+封裝可以通過閉包實現：
+
+function createCounter() {
+  let count = 0;
+  
+  return {
+    increment() {
+      count++;
+    },
+    decrement() {
+      count--;
+    },
+    getCount() {
+      return count;
+    }
+  };
+}
+
+結語
+
+恭喜您完成了 JavaScript 高級程式設計的學習！
+
+這本書涵蓋了 JavaScript 的核心概念和進階特性，希望這些知識能夠幫助您成為更好的 JavaScript 開發者。
+
+記住，學習程式設計是一個持續的過程，不斷練習和實作是提高技能的最佳方式。
+
+祝您程式設計愉快！
+
+- 作者：Nicholas C. Zakas
+- 版本：1.0.0
+- 最後更新：2024年 
